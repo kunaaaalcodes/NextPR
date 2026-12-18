@@ -30,9 +30,9 @@ Add these in your repo: Settings → Secrets and variables → Actions → New r
 |--------|-------------|
 | `MONGODB_URI` | MongoDB connection string (Atlas recommended) |
 | `GH_TOKEN` | GitHub Personal Access Token (classic, no scopes needed). The workflow maps this Actions secret to the API's `GITHUB_TOKEN` environment variable. |
-| `GITHUB_CLIENT_ID` | GitHub OAuth App Client ID |
-| `GITHUB_CLIENT_SECRET` | GitHub OAuth App Client Secret |
-| `GITHUB_CALLBACK_URL` | OAuth callback URL (e.g. `https://your-app.vercel.app/auth/github/callback`) |
+| `GH_CLIENT_ID` | GitHub OAuth App Client ID |
+| `GH_CLIENT_SECRET` | GitHub OAuth App Client Secret |
+| `GH_CALLBACK_URL` | OAuth callback URL (e.g. `https://your-app.vercel.app/auth/github/callback`) |
 | `JWT_SECRET` | 32+ char random string (`openssl rand -hex 32`) |
 | `ENCRYPTION_KEY` | 64 hex chars (`openssl rand -hex 32`) |
 | `ADMIN_KEY` | 16+ char random string for admin API access |
