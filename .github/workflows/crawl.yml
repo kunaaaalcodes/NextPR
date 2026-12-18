@@ -15,10 +15,10 @@ jobs:
     timeout-minutes: 30
     env:
       MONGODB_URI: ${{ secrets.MONGODB_URI }}
-      GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
-      GITHUB_CLIENT_ID: ${{ secrets.GH_CLIENT_ID }}
-      GITHUB_CLIENT_SECRET: ${{ secrets.GH_CLIENT_SECRET }}
-      GITHUB_CALLBACK_URL: ${{ secrets.GH_CALLBACK_URL }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_CLIENT_ID: ${{ secrets.GITHUB_CLIENT_ID }}
+      GITHUB_CLIENT_SECRET: ${{ secrets.GITHUB_CLIENT_SECRET }}
+      GITHUB_CALLBACK_URL: ${{ secrets.GITHUB_CALLBACK_URL }}
       JWT_SECRET: ${{ secrets.JWT_SECRET }}
       ENCRYPTION_KEY: ${{ secrets.ENCRYPTION_KEY }}
       ADMIN_KEY: ${{ secrets.ADMIN_KEY }}
@@ -36,13 +36,10 @@ jobs:
         with:
           node-version: '20'
           cache: 'npm'
-          cache-dependency-path: apps/api/package-lock.json
-        continue-on-error: true
+          cache-dependency-path: package-lock.json
 
       - name: Install dependencies
-        working-directory: apps/api
         run: npm ci
 
       - name: Run crawler
-        working-directory: apps/api
-        run: npx tsx scripts/crawl.ts
+        run: npm run crawl -w apps/api
