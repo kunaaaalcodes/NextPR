@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 30
     env:
       MONGODB_URI: ${{ secrets.MONGODB_URI }}
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
       GITHUB_CLIENT_ID: ${{ secrets.GITHUB_CLIENT_ID }}
       GITHUB_CLIENT_SECRET: ${{ secrets.GITHUB_CLIENT_SECRET }}
       GITHUB_CALLBACK_URL: ${{ secrets.GITHUB_CALLBACK_URL }}

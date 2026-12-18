@@ -142,6 +142,11 @@ export async function crawlIssues(languages?: string[]): Promise<CrawlResult> {
             result.rateLimited = true;
             break;
           }
+          if ((e as { status?: number }).status === 401) {
+            throw new Error(
+              "Crawler GitHub token was rejected. Update the GH_TOKEN repository Actions secret."
+            );
+          }
           const err = e as Error & { cause?: Error };
           console.error(
             `Search failed for ${lang}${hasLabels ? ` labels ${labelGroup.join(", ")}` : " (no label filter)"}:`,
